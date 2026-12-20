@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auna Davids Games Pro – Fußball</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hud">
+    <span class="team team-blau">Blau <strong id="score-blau">0</strong></span>
+    <span id="timer" class="timer">2:00</span>
+    <span class="team team-rot"><strong id="score-rot">0</strong> Rot</span>
+  </header>
+
+  <main>
+    <canvas id="spielfeld" width="960" height="600"></canvas>
+    <div id="meldung" class="meldung" hidden></div>
+  </main>
+
+  <footer class="hilfe">
+    Bewegen: Pfeiltasten oder WASD · Schießen: Leertaste · Pause: P · Neustart: R
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
