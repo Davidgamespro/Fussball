@@ -1,4 +1,4 @@
-# Auna Davids Games Pro – Fußball
+# Davids Games Pro – Fußball
 
 Ein Fußballspiel von Davidgamespro.
 
