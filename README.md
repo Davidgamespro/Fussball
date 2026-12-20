@@ -6,12 +6,16 @@ Ein Fußballspiel von Davidgamespro.
 
 `index.html` im Browser öffnen, fertig. Es braucht keine Installation und keinen Server.
 
-| Taste | Aktion |
-| --- | --- |
-| Pfeiltasten oder WASD | Bewegen |
-| Leertaste | Schießen (wenn der Ball nah ist) |
-| P | Pause |
-| R | Neustart |
+Online spielen: https://davidgamespro.github.io/Fussball/
+
+| Aktion | Handy / Maus | Tastatur |
+| --- | --- | --- |
+| Bewegen | Finger oder Maus aufs Feld halten, der Spieler läuft hin | Pfeiltasten oder WASD |
+| Schießen (wenn der Ball nah ist) | Knopf „Schießen“ | Leertaste |
+| Pause | Knopf „Pause“ | P |
+| Neustart | Knopf „Neustart“ | R |
+
+Auf dem Handy spielt es sich quer gehalten am besten, weil das Feld dann größer ist.
 
 Du spielst Blau und schießt aufs rechte Tor. Rot wird vom Computer gesteuert. Ein Spiel dauert 2 Minuten.
 
@@ -22,7 +26,7 @@ Du spielst Blau und schießt aufs rechte Tor. Rot wird vom Computer gesteuert. E
 | `index.html` | Seite mit Spielfeld und Anzeige |
 | `style.css` | Aussehen der Seite |
 | `js/config.js` | Alle Spielwerte (Tempo, Schusskraft, Spielzeit, Farben) |
-| `js/input.js` | Tastatursteuerung |
+| `js/input.js` | Steuerung per Tastatur, Touch, Maus und Knöpfe |
 | `js/entities.js` | Spieler und Ball (Bewegung, Schießen, Abprallen) |
 | `js/game.js` | Spielstand, Zeit, Tore, Gegner-KI, Spielfeld zeichnen |
 | `js/main.js` | Startet die Spielschleife |

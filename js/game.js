@@ -72,7 +72,7 @@ class Spiel {
     }
 
     // Eigener Spieler
-    this.spieler.bewegen(Eingabe.richtung(), dt);
+    this.spieler.bewegen(this.spielerRichtung(), dt);
     if (Eingabe.neu("Space") && this.spieler.kannSchiessen(this.ball)) {
       this.spieler.schiessen(this.ball);
     }
@@ -88,6 +88,20 @@ class Spiel {
     if (tor === "links") this.torGefallen("rot");
 
     this.hudAktualisieren();
+  }
+
+  // Tastatur hat Vorrang; sonst läuft der Spieler zum Finger/Mauszeiger
+  spielerRichtung() {
+    const tasten = Eingabe.richtung();
+    if (tasten.x !== 0 || tasten.y !== 0 || !Eingabe.zeiger) return tasten;
+
+    const dx = Eingabe.zeiger.x - this.spieler.x;
+    const dy = Eingabe.zeiger.y - this.spieler.y;
+    const abstand = Math.hypot(dx, dy);
+    if (abstand < 4) return { x: 0, y: 0 };
+    // Kurz vor dem Ziel langsamer werden, damit er nicht hin und her zittert
+    const tempo = Math.min(1, abstand / 20);
+    return { x: (dx / abstand) * tempo, y: (dy / abstand) * tempo };
   }
 
   // Einfache KI: läuft hinter den Ball (von links aus gesehen) und schießt Richtung linkes Tor

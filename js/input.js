@@ -12,7 +12,62 @@ const Eingabe = {
       this.gedrueckt.add(e.code);
     });
     window.addEventListener("keyup", (e) => this.gedrueckt.delete(e.code));
-    window.addEventListener("blur", () => this.gedrueckt.clear());
+    window.addEventListener("blur", () => {
+      this.gedrueckt.clear();
+      this.zeiger = null;
+    });
+
+    this.startZeiger();
+    this.startKnoepfe();
+  },
+
+  // Finger oder Maus auf dem Spielfeld: Zielpunkt in Spielfeld-Koordinaten (oder null)
+  zeiger: null,
+
+  startZeiger() {
+    const canvas = document.getElementById("spielfeld");
+
+    const umrechnen = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * CONFIG.breite,
+        y: ((e.clientY - rect.top) / rect.height) * CONFIG.hoehe,
+      };
+    };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      try {
+        canvas.setPointerCapture(e.pointerId); // Finger darf das Feld kurz verlassen
+      } catch (fehler) {
+        // Manche Browser erlauben das nicht – dann eben ohne
+      }
+      this.zeigerId = e.pointerId;
+      this.zeiger = umrechnen(e);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (e.pointerId === this.zeigerId && this.zeiger) this.zeiger = umrechnen(e);
+    });
+    const loslassen = (e) => {
+      if (e.pointerId === this.zeigerId) this.zeiger = null;
+    };
+    canvas.addEventListener("pointerup", loslassen);
+    canvas.addEventListener("pointercancel", loslassen);
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  },
+
+  // Knöpfe unter dem Spielfeld lösen dieselben Aktionen aus wie die Tasten
+  startKnoepfe() {
+    document.querySelectorAll("[data-taste]").forEach((knopf) => {
+      knopf.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        this.einmal.add(knopf.dataset.taste);
+      });
+      // Tastatur-Bedienung der Knöpfe (Enter); Klicks per Maus/Finger laufen über pointerdown
+      knopf.addEventListener("click", (e) => {
+        if (e.detail === 0) this.einmal.add(knopf.dataset.taste);
+      });
+    });
   },
 
   halt(...codes) {

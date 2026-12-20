@@ -48,6 +48,10 @@ main {
 
 canvas {
   display: block;
+  touch-action: none; /* Wischen auf dem Feld scrollt nicht die Seite */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
   width: 100%;
   height: auto;
   border-radius: 8px;
@@ -69,6 +73,42 @@ canvas {
 
 .meldung[hidden] {
   display: none;
+}
+
+.knoepfe {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.knopf {
+  flex: 1;
+  padding: 14px 8px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: bold;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.knopf:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.knopf-schuss {
+  flex: 2;
+  background: #2f80ed;
+}
+
+.knopf-schuss:active {
+  background: #5aa9ff;
 }
 
 .hilfe {
